@@ -24,14 +24,18 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Prepare web directory and install dependencies
+      - name: Setup Python and Pillow for Icons
+        run: |
+          python3 -m pip install --upgrade pip pillow
+
+      - name: Prepare web directory and Capacitor Android
         run: |
           mkdir -p www
           cp index.html www/index.html
           npm install
           npx cap add android
 
-      - name: Set Android app icons and internet permissions
+      - name: Set Android app icons
         run: |
           python3 - << 'EOF'
           import os
