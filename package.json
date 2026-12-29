@@ -1,0 +1,16 @@
+{
+  "name": "feixi-browser-mobile",
+  "version": "1.1.0",
+  "description": "Feixi Browser 1.1 for Android",
+  "scripts": {
+    "cap:init": "npx cap add android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/inappbrowser": "^1.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
