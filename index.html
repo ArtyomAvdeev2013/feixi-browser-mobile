@@ -227,7 +227,6 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            active-scale: 0.98;
         }
 
         .bm-icon {
@@ -486,7 +485,6 @@
             duckduckgo: { name: 'DuckDuckGo', url: 'https://duckduckgo.com/?q=' }
         };
 
-        // Сайты, которые разрешают работу внутри встроенного окна без блокировок
         const iframeAllowedDomains = ['wixsite.com', 'wikipedia.org', 'openstreetmap.org', 'example.com'];
 
         let tabs = [];
@@ -565,30 +563,17 @@
             }
         }
 
-        function openInNativeInAppBrowser(url) {
-            if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.InAppBrowser) {
-                window.Capacitor.Plugins.InAppBrowser.openInWebView({
-                    url: url,
-                    options: {
-                        showURL: true,
-                        showToolbar: true,
-                        clearCache: false,
-                        clearSessionCache: false,
-                        mediaPlaybackRequiresUserAction: false,
-                        closeButtonText: 'Закрыть',
-                        toolbarPosition: 0,
-                        showNavigationButtons: true,
-                        leftToRight: false,
-                        android: {
-                            allowZoom: true,
-                            hardwareBack: true,
-                            pauseMedia: true
-                        }
-                    }
-                });
-            } else {
-                window.open(url, '_blank');
-            }
+        async function openInCustomTabs(url) {
+            try {
+                if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser) {
+                    await window.Capacitor.Plugins.Browser.open({
+                        url: url,
+                        toolbarColor: '#121212'
+                    });
+                    return;
+                }
+            } catch (e) {}
+            window.open(url, '_blank');
         }
 
         function navigateTo(raw) {
@@ -618,9 +603,8 @@
             if (historyList.length > 100) historyList.pop();
             localStorage.setItem('feixi_mob_hist', JSON.stringify(historyList));
 
-            // Если сайт (например, Яндекс) блокирует iframe — открываем в нативном Android WebView
             if (settings.externalBrowserForBlocked && !canEmbedInIframe(target)) {
-                openInNativeInAppBrowser(target);
+                openInCustomTabs(target);
                 return;
             }
 
