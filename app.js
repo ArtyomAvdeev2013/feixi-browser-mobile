@@ -254,7 +254,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 dl.onclick = e => { e.stopPropagation(); closeTab(t.id); openSheet('tabs'); };
                 row.append(inf, dl); sheetBody.appendChild(row);
             });
-        }
         } else if (mode === 'menu') {
             sheetTitle.textContent = 'Feixi Mobile 1.4';
             const nr = mkEl('div'); nr.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:10px;';
@@ -310,5 +309,4 @@ document.addEventListener('DOMContentLoaded', function () {
     $('tabsBtn').onclick = () => openSheet('tabs'); $('menuBtn').onclick = () => openSheet('menu');
     $('sheetCloseBtn').onclick = closeSheet; modalSheet.onclick = e => { if (e.target === modalSheet) closeSheet(); };
     applySettings(); renderQuickGrid(); createTab('');
-}
 });
