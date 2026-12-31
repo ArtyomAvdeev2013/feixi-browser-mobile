@@ -524,7 +524,6 @@ function openAssistant(q) {
 
             const themeBlock = document.createElement('div');
                       const themeBlock = document.createElement('div');
-            themeBlock.className = 'sheet-item';
 
             const lbl = document.createElement('span');
             lbl.textContent = 'Тема оформления';
