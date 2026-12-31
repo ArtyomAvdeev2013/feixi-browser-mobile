@@ -31,10 +31,8 @@ jobs:
       - name: Prepare web directory and Capacitor Android
         run: |
           mkdir -p www
-          cp index.html style.css app.js www/
-          npm install
-          npx cap add android
-          npm install
+          cp -f *.html *.css *.js www/ 2>/dev/null || true
+          npm install --legacy-peer-deps
           npx cap add android
 
       - name: Set Android app icons
