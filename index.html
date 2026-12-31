@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Feixi Browser</title>
+    <title>Feixi Browser 1.4</title>
     <style>
         :root {
             --bg-top: #0a0a0a;
@@ -18,7 +18,19 @@
             --accent: #ffffff;
             --accent-text: #121212;
         }
-
+        [data-theme="blue"] {
+            --bg-top: #060a14;
+            --bg-main: #0b1120;
+            --bg-panel: #131c31;
+            --bg-tab: #1b2640;
+            --bg-card: #162038;
+            --bg-input: #0b1120;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --border: #253457;
+            --accent: #38bdf8;
+            --accent-text: #060a14;
+        }
         [data-theme="light"] {
             --bg-top: #e2e5e9;
             --bg-main: #f5f6f8;
@@ -32,7 +44,6 @@
             --accent: #141414;
             --accent-text: #ffffff;
         }
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -40,7 +51,6 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-
         body {
             background-color: var(--bg-main);
             color: var(--text-main);
@@ -52,7 +62,6 @@
             padding-top: env(safe-area-inset-top);
             padding-bottom: env(safe-area-inset-bottom);
         }
-
         .top-bar {
             display: flex;
             align-items: center;
@@ -61,7 +70,6 @@
             gap: 8px;
             border-bottom: 1px solid var(--border);
         }
-
         .brand-btn {
             display: flex;
             align-items: center;
@@ -74,7 +82,6 @@
             color: var(--text-main);
             flex-shrink: 0;
         }
-
         .address-box {
             flex: 1;
             display: flex;
@@ -86,7 +93,6 @@
             height: 40px;
             gap: 6px;
         }
-
         .address-input {
             width: 100%;
             background: none;
@@ -95,7 +101,6 @@
             font-size: 15px;
             outline: none;
         }
-
         .star-btn {
             background: none;
             border: none;
@@ -103,18 +108,15 @@
             font-size: 20px;
             padding: 4px;
         }
-
         .star-btn.active {
             color: #facc15;
         }
-
         .viewport {
             flex: 1;
             position: relative;
             background-color: var(--bg-main);
             overflow: hidden;
         }
-
         iframe {
             width: 100%;
             height: 100%;
@@ -122,11 +124,9 @@
             background-color: #fff;
             display: none;
         }
-
         iframe.active {
             display: block;
         }
-
         .home-screen {
             position: absolute;
             inset: 0;
@@ -134,29 +134,26 @@
             display: none;
             flex-direction: column;
             align-items: center;
-            padding: 28px 16px 20px;
+            padding: 20px 16px 24px;
             overflow-y: auto;
         }
-
         .home-screen.active {
             display: flex;
         }
-
         .logo-wrap {
-            margin-top: 16px;
-            margin-bottom: 24px;
+            margin-top: 8px;
+            margin-bottom: 18px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
-
         .version-tag {
-            margin-top: 4px;
+            margin-top: 2px;
             font-size: 11px;
             color: var(--text-muted);
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
         }
-
         .search-card {
             width: 100%;
             max-width: 480px;
@@ -165,32 +162,62 @@
             background-color: var(--bg-panel);
             border: 1px solid var(--border);
             border-radius: 26px;
-            padding: 4px 6px 4px 12px;
-            margin-bottom: 26px;
+            padding: 4px 6px 4px 10px;
+            margin-bottom: 12px;
             gap: 6px;
         }
-
+        .assistant-card {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-panel);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            border-radius: 26px;
+            padding: 4px 6px 4px 10px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.16);
+            gap: 8px;
+        }
+        .assistant-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .assistant-btn {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 9px 14px;
+            font-weight: 600;
+            font-size: 13px;
+            white-space: nowrap;
+        }
         .engine-select {
             background-color: var(--bg-tab);
             color: var(--text-main);
             border: none;
             border-radius: 16px;
-            padding: 8px 10px;
-            font-size: 13px;
+            padding: 8px 8px;
+            font-size: 12px;
             outline: none;
         }
-
         .search-input {
             flex: 1;
             background: none;
             border: none;
             color: var(--text-main);
-            font-size: 15px;
+            font-size: 14px;
             padding: 8px 0;
             outline: none;
             min-width: 0;
         }
-
         .search-btn {
             background: var(--accent);
             color: var(--accent-text);
@@ -200,44 +227,85 @@
             font-weight: 600;
             font-size: 14px;
         }
-
-        .grid-title {
+        .grid-header {
             width: 100%;
             max-width: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 0 4px;
+        }
+        .grid-title {
             font-size: 13px;
             color: var(--text-muted);
-            margin-bottom: 10px;
-            padding-left: 4px;
         }
-
+        .grid-edit-toggle {
+            background: none;
+            border: none;
+            color: #60a5fa;
+            font-size: 12px;
+            font-weight: 600;
+        }
         .bookmarks-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            gap: 10px;
             width: 100%;
             max-width: 480px;
             margin-bottom: 24px;
         }
-
         .bm-card {
             background-color: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 16px 12px;
+            padding: 14px 12px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            position: relative;
         }
-
         .bm-icon {
-            font-size: 24px;
+            font-size: 22px;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
-
+        .bm-icon img {
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+        }
         .bm-name {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
         }
-
+        .bm-controls {
+            display: none;
+            gap: 4px;
+        }
+        .bookmarks-grid.editing .bm-controls {
+            display: flex;
+        }
+        .bm-ctrl-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-tab);
+            color: var(--text-main);
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
         .bottom-bar {
             display: flex;
             align-items: center;
@@ -246,24 +314,21 @@
             border-top: 1px solid var(--border);
             height: 52px;
         }
-
         .nav-icon-btn {
             background: none;
             border: none;
             color: var(--text-main);
             font-size: 20px;
-            width: 48px;
+            width: 46px;
             height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 10px;
         }
-
         .nav-icon-btn:disabled {
             opacity: 0.35;
         }
-
         .tab-counter {
             border: 1.8px solid var(--text-main);
             border-radius: 6px;
@@ -272,6 +337,97 @@
             font-weight: 700;
         }
 
+        .side-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 90;
+            display: none;
+        }
+        .side-drawer-backdrop.open {
+            display: flex;
+        }
+        .side-drawer {
+            width: 88vw;
+            max-width: 380px;
+            height: 100%;
+            background-color: var(--bg-panel);
+            border-right: 1px solid var(--border);
+            display: flex;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .side-apps-strip {
+            width: 52px;
+            background-color: var(--bg-top);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0;
+            gap: 10px;
+            flex-shrink: 0;
+            overflow-y: auto;
+        }
+        .side-app-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: var(--bg-tab);
+            color: var(--text-main);
+            border: 1.5px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .side-app-icon.active {
+            border-color: var(--accent);
+            background: var(--bg-panel);
+        }
+        .side-app-icon img {
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+        }
+        .side-app-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .side-app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            gap: 6px;
+        }
+        .side-app-title {
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+        .side-app-frame-wrap {
+            flex: 1;
+            position: relative;
+            background: #fff;
+        }
+        .side-app-frame-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+        }
+        .side-app-frame-wrap iframe.active {
+            display: block;
+        }
         .modal-sheet {
             position: fixed;
             inset: 0;
@@ -281,11 +437,9 @@
             flex-direction: column;
             justify-content: flex-end;
         }
-
         .modal-sheet.open {
             display: flex;
         }
-
         .sheet-content {
             background-color: var(--bg-panel);
             border-top-left-radius: 20px;
@@ -295,7 +449,6 @@
             flex-direction: column;
             padding-bottom: env(safe-area-inset-bottom);
         }
-
         .sheet-header {
             display: flex;
             align-items: center;
@@ -305,7 +458,6 @@
             font-weight: 600;
             font-size: 16px;
         }
-
         .sheet-close {
             background: none;
             border: none;
@@ -313,7 +465,6 @@
             font-size: 24px;
             line-height: 1;
         }
-
         .sheet-body {
             padding: 14px 18px;
             overflow-y: auto;
@@ -321,7 +472,6 @@
             flex-direction: column;
             gap: 10px;
         }
-
         .sheet-item {
             background-color: var(--bg-card);
             border: 1px solid var(--border);
@@ -332,16 +482,13 @@
             justify-content: space-between;
             gap: 10px;
         }
-
         .sheet-item.active-tab {
             border-color: var(--accent);
         }
-
         .sheet-item-info {
             overflow: hidden;
             flex: 1;
         }
-
         .sheet-item-title {
             font-size: 14px;
             font-weight: 600;
@@ -349,7 +496,6 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
         .sheet-item-sub {
             font-size: 12px;
             color: var(--text-muted);
@@ -358,7 +504,16 @@
             text-overflow: ellipsis;
             margin-top: 2px;
         }
-
+        .modal-field {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 10px;
+            padding: 11px 12px;
+            font-size: 14px;
+            outline: none;
+        }
         .primary-btn {
             background-color: var(--accent);
             color: var(--accent-text);
@@ -369,7 +524,6 @@
             font-size: 14px;
             width: 100%;
         }
-
         .danger-btn {
             background-color: var(--bg-tab);
             color: #ef4444;
@@ -382,7 +536,6 @@
     </style>
 </head>
 <body>
-
     <div class="top-bar">
         <button class="brand-btn" id="homeLogoBtn" title="На главную">
             <svg width="26" height="26" viewBox="0 0 100 100" fill="none">
@@ -391,24 +544,23 @@
                 <path d="M44 41L67 54.5L44 68V41Z" fill="currentColor"/>
             </svg>
         </button>
-
         <div class="address-box">
             <input type="text" class="address-input" id="addressInput" placeholder="Поиск или адрес сайта...">
-            <button class="star-btn" id="starBtn">&#9734;</button>
+            <button class="star-btn" id="starBtn">☆</button>
         </div>
     </div>
 
     <div class="viewport" id="viewport">
         <div class="home-screen active" id="homeScreen">
             <div class="logo-wrap">
-                <svg width="250" height="82" viewBox="0 0 360 110" fill="none">
+                <svg width="240" height="78" viewBox="0 0 360 110" fill="none">
                     <path d="M24 38L11 30L26 24L24 9L38 17L47 6L52 20" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M53 23C34.7746 23 20 37.103 20 54.5C20 61.5 22.4 68 26.5 73.3L22 88L38 82.3C42.5 84.6 47.6 86 53 86C71.2254 86 86 71.897 86 54.5C86 37.103 71.2254 23 53 23Z" stroke="currentColor" stroke-width="8.5" stroke-linejoin="round"/>
                     <path d="M45 41L67 54.5L45 68V41Z" fill="currentColor"/>
                     <text x="108" y="72" fill="currentColor" font-family="Arial, sans-serif" font-weight="900" font-size="68" letter-spacing="-1">feixi</text>
                     <text x="112" y="96" fill="currentColor" font-family="Arial, sans-serif" font-weight="800" font-size="18" letter-spacing="3">БРАУЗЕР</text>
                 </svg>
-                <div class="version-tag">MOBILE 1.1</div>
+                <div class="version-tag">MOBILE 1.4</div>
             </div>
 
             <form class="search-card" id="homeSearchForm">
@@ -422,34 +574,46 @@
                 <button type="submit" class="search-btn">Найти</button>
             </form>
 
-            <div class="grid-title">Сервисы Feixi</div>
-            <div class="bookmarks-grid">
-                <div class="bm-card" data-url="https://feixi1.wixsite.com/feixi">
-                    <span class="bm-icon">🌐</span>
-                    <span class="bm-name">Feixi</span>
+            <form class="assistant-card" id="assistantSearchForm">
+                <div class="assistant-badge">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="#FFFFFF"/>
+                    </svg>
                 </div>
-                <div class="bm-card" data-url="https://feixi1.wixsite.com/fevideo">
-                    <span class="bm-icon">🎬</span>
-                    <span class="bm-name">Feixi Видео</span>
-                </div>
-                <div class="bm-card" data-url="https://feixi1.wixsite.com/feixi-music">
-                    <span class="bm-icon">🎵</span>
-                    <span class="bm-name">Feixi Музыка</span>
-                </div>
-                <div class="bm-card" data-url="https://feixi1.wixsite.com/feixi-games">
-                    <span class="bm-icon">🎮</span>
-                    <span class="bm-name">Feixi Игры</span>
-                </div>
+                <input type="text" class="search-input" id="assistantSearchInput" placeholder="Спросить Feixi Assistant..." autocomplete="off">
+                <button type="submit" class="assistant-btn">Спросить</button>
+            </form>
+
+            <div class="grid-header">
+                <span class="grid-title">Табло сайтов</span>
+                <button class="grid-edit-toggle" id="toggleEditQuickBtn">Изменить</button>
             </div>
+            <div class="bookmarks-grid" id="quickGrid"></div>
         </div>
     </div>
 
     <div class="bottom-bar">
-        <button class="nav-icon-btn" id="backBtn" title="Назад">&#8592;</button>
-        <button class="nav-icon-btn" id="reloadBtn" title="Обновить">&#8635;</button>
-        <button class="nav-icon-btn" id="homeBtn" title="Домой">&#8962;</button>
+        <button class="nav-icon-btn" id="backBtn" title="Назад">←</button>
+        <button class="nav-icon-btn" id="reloadBtn" title="Обновить">↻</button>
+        <button class="nav-icon-btn" id="sidebarOpenBtn" title="Приложения">📱</button>
+        <button class="nav-icon-btn" id="homeBtn" title="Домой">⌂</button>
         <button class="nav-icon-btn" id="tabsBtn" title="Вкладки"><span class="tab-counter" id="tabCounterBadge">1</span></button>
-        <button class="nav-icon-btn" id="menuBtn" title="Меню">&#9776;</button>
+        <button class="nav-icon-btn" id="menuBtn" title="Меню">☰</button>
+    </div>
+
+    <div class="side-drawer-backdrop" id="sideDrawerBackdrop">
+        <div class="side-drawer" id="sideDrawer">
+            <div class="side-apps-strip" id="sideAppsStrip"></div>
+            <div class="side-app-content">
+                <div class="side-app-header">
+                    <span class="side-app-title" id="sideAppTitle">Приложения</span>
+                    <button class="bm-ctrl-btn" id="sideAppDeleteBtn" title="Удалить приложение">🗑</button>
+                    <button class="bm-ctrl-btn" id="sideAppOpenTabBtn" title="Открыть во вкладке">↗</button>
+                    <button class="bm-ctrl-btn" id="sideDrawerCloseBtn" title="Закрыть">✕</button>
+                </div>
+                <div class="side-app-frame-wrap" id="sideAppFrameWrap"></div>
+            </div>
+        </div>
     </div>
 
     <div class="modal-sheet" id="modalSheet">
@@ -461,16 +625,32 @@
             <div class="sheet-body" id="sheetBody"></div>
         </div>
     </div>
-
     <script>
+        const ASSISTANT_URL = 'https://botpress.cloud';
+
         const defaultBookmarks = [
-            { title: 'Feixi', url: 'https://feixi1.wixsite.com/feixi' },
-            { title: 'Feixi Видео', url: 'https://feixi1.wixsite.com/fevideo' },
-            { title: 'Feixi Музыка', url: 'https://feixi1.wixsite.com/feixi-music' },
-            { title: 'Feixi Игры', url: 'https://feixi1.wixsite.com/feixi-games' }
+            { title: 'Feixi', url: 'https://wixsite.com' },
+            { title: 'Feixi Видео', url: 'https://wixsite.com' },
+            { title: 'Feixi Музыка', url: 'https://wixsite.com' },
+            { title: 'Feixi Игры', url: 'https://wixsite.com' }
+        ];
+
+        const defaultQuickLinks = [
+            { title: 'Feixi', url: 'https://wixsite.com', icon: '🌐' },
+            { title: 'Feixi Видео', url: 'https://wixsite.com', icon: '🎬' },
+            { title: 'Feixi Музыка', url: 'https://wixsite.com', icon: '🎵' },
+            { title: 'Feixi Игры', url: 'https://wixsite.com', icon: '🎮' }
+        ];
+
+        const defaultSideApps = [
+            { id: 'sa-ai', title: 'Feixi Assistant', url: ASSISTANT_URL, icon: '✨' },
+            { id: 'sa-fx', title: 'Feixi', url: 'https://wixsite.com', icon: '🚀' },
+            { id: 'sa-tg', title: 'Telegram', url: 'https://telegram.org', icon: '' }
         ];
 
         let savedBookmarks = JSON.parse(localStorage.getItem('feixi_mob_bm') || 'null') || defaultBookmarks;
+        let quickLinks = JSON.parse(localStorage.getItem('feixi_mob_quick') || 'null') || defaultQuickLinks;
+        let sideApps = JSON.parse(localStorage.getItem('feixi_mob_sideapps') || 'null') || defaultSideApps;
         let historyList = JSON.parse(localStorage.getItem('feixi_mob_hist') || '[]');
         let settings = JSON.parse(localStorage.getItem('feixi_mob_set') || 'null') || {
             theme: 'dark',
@@ -479,17 +659,20 @@
         };
 
         const engines = {
-            yandex: { name: 'Яндекс', url: 'https://ya.ru/search/?text=' },
-            rusite: { name: 'РуСайт', url: 'https://cse.google.com/cse?cx=4032145758b3047ff#gsc.tab=0&gsc.q=' },
-            google: { name: 'Google', url: 'https://www.google.com/search?q=' },
-            duckduckgo: { name: 'DuckDuckGo', url: 'https://duckduckgo.com/?q=' }
+            yandex: { name: 'Яндекс', url: 'https://ya.ru' },
+            rusite: { name: 'РуСайт', url: 'https://google.com' },
+            google: { name: 'Google', url: 'https://google.com' },
+            duckduckgo: { name: 'DuckDuckGo', url: 'https://duckduckgo.com' }
         };
 
-        const iframeAllowedDomains = ['wixsite.com', 'wikipedia.org', 'openstreetmap.org', 'example.com'];
+        const iframeAllowedDomains = ['wixsite.com', 'botpress.cloud', 'wikipedia.org', 'openstreetmap.org', 'example.com'];
 
         let tabs = [];
         let activeTabId = null;
         let idCounter = 0;
+        let isEditingQuick = false;
+        let activeSideAppId = sideApps[0]?.id || null;
+        const sideFrames = {};
 
         const viewport = document.getElementById('viewport');
         const homeScreen = document.getElementById('homeScreen');
@@ -499,6 +682,7 @@
         const modalSheet = document.getElementById('modalSheet');
         const sheetTitle = document.getElementById('sheetTitle');
         const sheetBody = document.getElementById('sheetBody');
+        const sideDrawerBackdrop = document.getElementById('sideDrawerBackdrop');
 
         function applySettings() {
             document.documentElement.setAttribute('data-theme', settings.theme);
@@ -506,12 +690,19 @@
             localStorage.setItem('feixi_mob_set', JSON.stringify(settings));
         }
 
+        function getFavicon(url) {
+            try {
+                const host = new URL(url).hostname;
+                return `https://google.com{host}&sz=64`;
+            } catch {
+                return '';
+            }
+        }
         function createTab(url = '') {
             idCounter++;
             const id = 't-' + idCounter;
             const iframe = document.createElement('iframe');
             viewport.appendChild(iframe);
-
             const tab = { id, title: 'Новая вкладка', url: '', iframe };
             tabs.push(tab);
             switchTab(id);
@@ -522,7 +713,6 @@
             activeTabId = id;
             const tab = getActiveTab();
             tabs.forEach(t => t.iframe.classList.remove('active'));
-
             if (!tab || !tab.url) {
                 homeScreen.classList.add('active');
                 addressInput.value = '';
@@ -540,7 +730,6 @@
             if (idx === -1) return;
             tabs[idx].iframe.remove();
             tabs.splice(idx, 1);
-
             if (tabs.length === 0) {
                 createTab();
             } else if (activeTabId === id) {
@@ -576,19 +765,16 @@
             window.open(url, '_blank');
         }
 
-        function navigateTo(raw) {
+        function navigateTo(raw, forceIframe = false) {
             const tab = getActiveTab();
             if (!tab) return;
-
             let target = raw.trim();
             if (!target) {
                 goHome();
                 return;
             }
-
-            const isUrl = /^(https?:\/\/)?([\w-]+\.)+[\w-]+(\/[\w-./?%&=]*)?$/i.test(target);
+            const isUrl = /^(https?:\/\/)?([\w-]+\.)+[\w-]+(\/.*)?$/i.test(target);
             let title = target;
-
             if (isUrl) {
                 if (!/^https?:\/\//i.test(target)) target = 'https://' + target;
                 try { title = new URL(target).hostname.replace('www.', ''); } catch {}
@@ -603,7 +789,7 @@
             if (historyList.length > 100) historyList.pop();
             localStorage.setItem('feixi_mob_hist', JSON.stringify(historyList));
 
-            if (settings.externalBrowserForBlocked && !canEmbedInIframe(target)) {
+            if (!forceIframe && settings.externalBrowserForBlocked && !canEmbedInIframe(target)) {
                 openInCustomTabs(target);
                 return;
             }
@@ -615,6 +801,14 @@
             tab.iframe.src = target;
             addressInput.value = target;
             updateStar();
+        }
+
+        function openAssistant(query) {
+            const q = query.trim();
+            if (q && navigator.clipboard) {
+                navigator.clipboard.writeText(q).catch(() => {});
+            }
+            navigateTo(ASSISTANT_URL, true);
         }
 
         function goHome() {
@@ -629,111 +823,112 @@
             updateStar();
         }
 
-        function toggleBookmark() {
-            const tab = getActiveTab();
-            if (!tab || !tab.url) return;
-            const idx = savedBookmarks.findIndex(b => b.url === tab.url);
-            if (idx !== -1) {
-                savedBookmarks.splice(idx, 1);
-            } else {
-                savedBookmarks.push({ title: tab.title, url: tab.url });
-            }
-            localStorage.setItem('feixi_mob_bm', JSON.stringify(savedBookmarks));
-            updateStar();
-        }
+        function renderQuickGrid() {
+            const grid = document.getElementById('quickGrid');
+            grid.classList.toggle('editing', isEditingQuick);
+            grid.innerHTML = '';
 
-        function updateStar() {
-            const tab = getActiveTab();
-            if (!tab || !tab.url) {
-                starBtn.classList.remove('active');
-                starBtn.innerHTML = '&#9734;';
-                return;
-            }
-            const exists = savedBookmarks.some(b => b.url === tab.url);
-            starBtn.classList.toggle('active', exists);
-            starBtn.innerHTML = exists ? '&#9733;' : '&#9734;';
-        }
+            quickLinks.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'bm-card';
 
-        function openSheet(mode) {
-            modalSheet.classList.add('open');
-            sheetBody.innerHTML = '';
+                const iconEl = document.createElement('span');
+                iconEl.className = 'bm-icon';
+                if (item.icon) {
+                    iconEl.textContent = item.icon;
+                } else {
+                    const fav = getFavicon(item.url);
+                    iconEl.innerHTML = fav ? `<img src="${fav}" onerror="this.replaceWith(document.createTextNode('🌐'))">` : '🌐';
+                }
 
-            if (mode === 'tabs') {
-                sheetTitle.textContent = 'Открытые вкладки (' + tabs.length + ')';
-                const newBtn = document.createElement('button');
-                newBtn.className = 'primary-btn';
-                newBtn.textContent = '+ Новая вкладка';
-                newBtn.onclick = () => { createTab(); closeSheet(); };
-                sheetBody.appendChild(newBtn);
+                const nameEl = document.createElement('span');
+                nameEl.className = 'bm-name';
+                nameEl.textContent = item.title;
 
-                tabs.forEach(t => {
-                    const row = document.createElement('div');
-                    row.className = 'sheet-item' + (t.id === activeTabId ? ' active-tab' : '');
-                    row.innerHTML = `
-                        <div class="sheet-item-info">
-                            <div class="sheet-item-title">${t.title}</div>
-                            <div class="sheet-item-sub">${t.url || 'Стартовая страница'}</div>
-                        </div>
-                        <button style="background:none;border:none;color:var(--text-muted);font-size:20px;padding:4px 8px;">&times;</button>
-                    `;
-                    row.querySelector('.sheet-item-info').onclick = () => { switchTab(t.id); closeSheet(); };
-                    row.querySelector('button').onclick = (e) => { e.stopPropagation(); closeTab(t.id); openSheet('tabs'); };
-                    sheetBody.appendChild(row);
-                });
-            }
+                const controls = document.createElement('div');
+                controls.className = 'bm-controls';
 
-            if (mode === 'menu') {
-                sheetTitle.textContent = 'Feixi Mobile 1.1';
-
-                const navRow = document.createElement('div');
-                navRow.style.cssText = 'display:grid; grid-template-columns: 1fr 1fr; gap: 10px;';
-                navRow.innerHTML = `
-                    <button class="primary-btn" id="openBmBtn">⭐ Закладки</button>
-                    <button class="primary-btn" id="openHistBtn">🕒 История</button>
-                `;
-                sheetBody.appendChild(navRow);
-                navRow.querySelector('#openBmBtn').onclick = () => openSheet('bookmarks');
-                navRow.querySelector('#openHistBtn').onclick = () => openSheet('history');
-
-                const themeBlock = document.createElement('div');
-                themeBlock.className = 'sheet-item';
-                themeBlock.innerHTML = `
-                    <span>Тема оформления</span>
-                    <select class="engine-select" id="sheetThemeSel">
-                        <option value="dark" ${settings.theme === 'dark' ? 'selected' : ''}>Тёмная</option>
-                        <option value="light" ${settings.theme === 'light' ? 'selected' : ''}>Светлая</option>
-                    </select>
-                `;
-                sheetBody.appendChild(themeBlock);
-                themeBlock.querySelector('#sheetThemeSel').onchange = (e) => {
-                    settings.theme = e.target.value;
-                    applySettings();
+                const editBtn = document.createElement('button');
+                editBtn.className = 'bm-ctrl-btn';
+                editBtn.textContent = '✎';
+                editBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    openSiteEditor('quick-edit', idx);
                 };
-            }
 
+                const delBtn = document.createElement('button');
+                delBtn.className = 'bm-ctrl-btn';
+                delBtn.style.color = '#ef4444';
+                delBtn.textContent = '✕';
+                delBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    quickLinks.splice(idx, 1);
+                    localStorage.setItem('feixi_mob_quick', JSON.stringify(quickLinks));
+                    renderQuickGrid();
+                };
+
+                controls.appendChild(editBtn);
+                controls.appendChild(delBtn);
+
+                card.appendChild(iconEl);
+                card.appendChild(nameEl);
+                card.appendChild(controls);
+
+                card.onclick = () => {
+                    if (!isEditingQuick) navigateTo(item.url);
+                };
+                grid.appendChild(card);
+            });
+
+            const addCard = document.createElement('div');
+            addCard.className = 'bm-card';
+            addCard.style.borderStyle = 'dashed';
+            addCard.innerHTML = `<span class="bm-icon">➕</span><span class="bm-name">Добавить сайт</span>`;
+            addCard.onclick = () => openSiteEditor('quick-add');
+            grid.appendChild(addCard);
+        }
+
+        document.getElementById('toggleEditQuickBtn').onclick = () => {
+            isEditingQuick = !isEditingQuick;
+            document.getElementById('toggleEditQuickBtn').textContent = isEditingQuick ? 'Готово' : 'Изменить';
+            renderQuickGrid();
+        };
             if (mode === 'bookmarks') {
                 sheetTitle.textContent = 'Закладки';
                 savedBookmarks.forEach((bm, idx) => {
                     const row = document.createElement('div');
                     row.className = 'sheet-item';
-                    row.innerHTML = `
-                        <div class="sheet-item-info">
-                            <div class="sheet-item-title">${bm.title}</div>
-                            <div class="sheet-item-sub">${bm.url}</div>
-                        </div>
-                        <button style="background:none;border:none;color:#ef4444;font-size:18px;padding:4px 8px;">&times;</button>
-                    `;
-                    row.querySelector('.sheet-item-info').onclick = () => { navigateTo(bm.url); closeSheet(); };
-                    row.querySelector('button').onclick = (e) => {
+
+                    const info = document.createElement('div');
+                    info.className = 'sheet-item-info';
+                    info.onclick = () => { navigateTo(bm.url); closeSheet(); };
+
+                    const t = document.createElement('div');
+                    t.className = 'sheet-item-title';
+                    t.textContent = bm.title;
+
+                    const s = document.createElement('div');
+                    s.className = 'sheet-item-sub';
+                    s.textContent = bm.url;
+
+                    info.appendChild(t);
+                    info.appendChild(s);
+
+                    const del = document.createElement('button');
+                    del.style.cssText = 'background:none;border:none;color:#ef4444;font-size:18px;padding:4px 8px;';
+                    del.textContent = '×';
+                    del.onclick = (e) => {
                         e.stopPropagation();
                         savedBookmarks.splice(idx, 1);
                         localStorage.setItem('feixi_mob_bm', JSON.stringify(savedBookmarks));
                         openSheet('bookmarks');
                     };
+
+                    row.appendChild(info);
+                    row.appendChild(del);
                     sheetBody.appendChild(row);
                 });
             }
-
             if (mode === 'history') {
                 sheetTitle.textContent = 'История';
                 if (historyList.length > 0) {
@@ -747,19 +942,30 @@
                     };
                     sheetBody.appendChild(clear);
                 } else {
-                    sheetBody.innerHTML = '<div style="color:var(--text-muted);font-size:14px;">История пуста.</div>';
+                    const empty = document.createElement('div');
+                    empty.style.cssText = 'color:var(--text-muted);font-size:14px;';
+                    empty.textContent = 'История пуста.';
+                    sheetBody.appendChild(empty);
                 }
-
                 historyList.forEach(h => {
                     const row = document.createElement('div');
                     row.className = 'sheet-item';
-                    row.innerHTML = `
-                        <div class="sheet-item-info">
-                            <div class="sheet-item-title">${h.title}</div>
-                            <div class="sheet-item-sub">${h.time} • ${h.url}</div>
-                        </div>
-                    `;
                     row.onclick = () => { navigateTo(h.url); closeSheet(); };
+
+                    const info = document.createElement('div');
+                    info.className = 'sheet-item-info';
+
+                    const t = document.createElement('div');
+                    t.className = 'sheet-item-title';
+                    t.textContent = h.title;
+
+                    const s = document.createElement('div');
+                    s.className = 'sheet-item-sub';
+                    s.textContent = h.time + ' • ' + h.url;
+
+                    info.appendChild(t);
+                    info.appendChild(s);
+                    row.appendChild(info);
                     sheetBody.appendChild(row);
                 });
             }
@@ -773,6 +979,12 @@
             e.preventDefault();
             navigateTo(document.getElementById('homeSearchInput').value);
             document.getElementById('homeSearchInput').value = '';
+        };
+
+        document.getElementById('assistantSearchForm').onsubmit = (e) => {
+            e.preventDefault();
+            openAssistant(document.getElementById('assistantSearchInput').value);
+            document.getElementById('assistantSearchInput').value = '';
         };
 
         addressInput.onkeydown = (e) => {
@@ -802,11 +1014,8 @@
         document.getElementById('sheetCloseBtn').onclick = closeSheet;
         modalSheet.onclick = (e) => { if (e.target === modalSheet) closeSheet(); };
 
-        document.querySelectorAll('.bm-card').forEach(c => {
-            c.onclick = () => navigateTo(c.dataset.url);
-        });
-
         applySettings();
+        renderQuickGrid();
         createTab();
     </script>
 </body>
