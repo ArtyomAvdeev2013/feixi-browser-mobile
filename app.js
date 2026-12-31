@@ -649,5 +649,6 @@ function openAssistant(q) {
     applySettings();
     renderQuickGrid();
     createTab('');
+                }
 });
 
