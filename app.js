@@ -266,6 +266,29 @@ document.addEventListener('DOMContentLoaded', function () {
             ths.forEach(opt => { const o = mkEl('option', '', opt.t); o.value = opt.v; if (settings.theme === opt.v) o.selected = true; sel.appendChild(o); });
             sel.onchange = e => { settings.theme = e.target.value; applySettings(); };
             tb.append(mkEl('span', '', 'Тема'), sel); sheetBody.appendChild(tb);
+                        const iosBtn = mkEl('button', 'primary-btn', '📲 Установить на iPhone');
+            iosBtn.type = 'button';
+            iosBtn.style.marginTop = '4px';
+            iosBtn.onclick = function () { openSheet('ios-help'); };
+            sheetBody.appendChild(iosBtn);
+        } else if (mode === 'ios-help') {
+            sheetTitle.textContent = 'Установка на iPhone';
+            const steps = [
+                '1. Откройте этот сайт в стандартном браузере Safari на iPhone.',
+                '2. Нажмите внизу экрана кнопку «Поделиться» (квадрат со стрелкой вверх).',
+                '3. Пролистайте меню вниз и выберите «На экран „Домой“».',
+                '4. Нажмите «Добавить» — иконка Feixi Browser появится на рабочем столе без App Store.'
+            ];
+            steps.forEach(function (txt) {
+                const card = mkEl('div', 'sheet-item');
+                card.appendChild(mkEl('div', 'sheet-item-title', txt));
+                card.firstChild.style.whiteSpace = 'normal';
+                sheetBody.appendChild(card);
+            });
+            const backMenu = mkEl('button', 'primary-btn', '← Назад в меню');
+            backMenu.type = 'button';
+            backMenu.onclick = function () { openSheet('menu'); };
+            sheetBody.appendChild(backMenu);
         } else {
             sheetTitle.textContent = mode === 'bookmarks' ? 'Закладки' : 'История';
             const list = mode === 'bookmarks' ? bookmarks : historyList;
