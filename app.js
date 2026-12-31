@@ -48,7 +48,8 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
   // 1. Убираем botpress.cloud из списка iframe:
-const allowedFrames = ['wixsite.com', 'wikipedia.org', 'openstreetmap.org'];
+    const allowedFrames = ['wixsite.com', 'wikipedia.org', 'openstreetmap.org'];
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 // 2. В функции openAssistant ставим false вместо true:
 function openAssistant(q) {
@@ -127,20 +128,26 @@ function openAssistant(q) {
             document.getElementById('tabCounterBadge').textContent = tabs.length;
         }
     }
-
-    function getActiveTab() {
-        return tabs.find(function (t) { return t.id === activeTabId; });
-    }
     function canEmbedInIframe(url) {
         try {
             const host = new URL(url).hostname.toLowerCase();
-            return iframeAllowedDomains.some(function (d) { return host.includes(d); });
+            return allowedFrames.some(function (d) { return host.includes(d); });
         } catch (e) {
             return false;
         }
     }
 
     async function openInCustomTabs(url) {
+        if (isIOS) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            return;
+        }
         try {
             if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser) {
                 await window.Capacitor.Plugins.Browser.open({
@@ -167,17 +174,15 @@ function openAssistant(q) {
             if (!/^https?:\/\//i.test(target)) target = 'https://' + target;
             try { title = new URL(target).hostname.replace('www.', ''); } catch (e) {}
         } else {
-            const eng = engines[settings.engine] || engines.yandex;
-            title = target + ' — ' + eng.name;
-            target = eng.url + encodeURIComponent(target);
+            title = target;
+            target = (engines[settings.engine] || engines.yandex) + encodeURIComponent(target);
         }
-
         const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
         historyList.unshift({ title: title, url: target, time: time });
-        if (historyList.length > 100) historyList.pop();
+        if (historyList.length > 80) historyList.pop();
         localStorage.setItem('feixi_mob_hist', JSON.stringify(historyList));
 
-        if (!forceIframe && settings.externalBrowserForBlocked && !canEmbedInIframe(target)) {
+        if (!forceIframe && settings.external && (!canEmbedInIframe(target) || isIOS)) {
             openInCustomTabs(target);
             return;
         }
@@ -191,6 +196,14 @@ function openAssistant(q) {
         updateStar();
     }
 
+    function openAssistant(query) {
+        const q = query.trim();
+        if (q && navigator.clipboard) {
+            navigator.clipboard.writeText(q).catch(function () {});
+        }
+        navigateTo(ASSISTANT_URL, false);
+    }
+    
     function openAssistant(query) {
         const q = query.trim();
         if (q && navigator.clipboard) {
