@@ -650,6 +650,7 @@ function openAssistant(q) {
     renderQuickGrid();
     createTab('');
 }
+}
 });
 
 
