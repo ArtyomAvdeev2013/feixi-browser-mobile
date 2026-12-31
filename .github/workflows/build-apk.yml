@@ -31,7 +31,9 @@ jobs:
       - name: Prepare web directory and Capacitor Android
         run: |
           mkdir -p www
-          cp index.html www/index.html
+          cp index.html style.css app.js www/
+          npm install
+          npx cap add android
           npm install
           npx cap add android
 
