@@ -310,4 +310,5 @@ document.addEventListener('DOMContentLoaded', function () {
     $('tabsBtn').onclick = () => openSheet('tabs'); $('menuBtn').onclick = () => openSheet('menu');
     $('sheetCloseBtn').onclick = closeSheet; modalSheet.onclick = e => { if (e.target === modalSheet) closeSheet(); };
     applySettings(); renderQuickGrid(); createTab('');
+}
 });
