@@ -521,34 +521,6 @@ function openAssistant(q) {
             navRow.appendChild(bmBtn);
             navRow.appendChild(histBtn);
             sheetBody.appendChild(navRow);
-
-            const themeBlock = document.createElement('div');
-            themeBlock.className = 'sheet-item';
-
-            const lbl = document.createElement('span');
-            lbl.textContent = 'Тема оформления';
-
-            const sel = document.createElement('select');
-            sel.className = 'engine-select';
-            [
-                { v: 'dark', t: 'Тёмная' },
-                { v: 'blue', t: 'Ночная синяя' },
-                { v: 'light', t: 'Светлая' }
-            ].forEach(function (opt) {
-                const o = document.createElement('option');
-                o.value = opt.v;
-                o.textContent = opt.t;
-                if (settings.theme === opt.v) o.selected = true;
-                sel.appendChild(o);
-            });
-            sel.onchange = function (e) {
-                settings.theme = e.target.value;
-                applySettings();
-            };
-
-            themeBlock.appendChild(lbl);
-            themeBlock.appendChild(sel);
-            sheetBody.appendChild(themeBlock);
         }
         if (mode === 'bookmarks') {
             sheetTitle.textContent = 'Закладки';
