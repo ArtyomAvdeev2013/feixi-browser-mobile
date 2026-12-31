@@ -678,32 +678,4 @@ function openAssistant(q) {
     renderQuickGrid();
     createTab('');
 });
-            };
-
-            controls.appendChild(editBtn);
-            controls.appendChild(delBtn);
-            card.appendChild(iconEl);
-            card.appendChild(nameEl);
-            card.appendChild(controls);
-
-            card.onclick = function () {
-                if (!isEditingQuick) navigateTo(item.url, false);
-            };
-            grid.appendChild(card);
-        });
-
-        const addCard = document.createElement('div');
-        addCard.className = 'bm-card';
-        addCard.style.borderStyle = 'dashed';
-        const addIcon = document.createElement('span');
-        addIcon.className = 'bm-icon';
-        addIcon.textContent = '➕';
-        const addName = document.createElement('span');
-        addName.className = 'bm-name';
-        addName.textContent = 'Добавить сайт';
-        addCard.appendChild(addIcon);
-        addCard.appendChild(addName);
-        addCard.onclick = function () { openSiteEditor('quick-add', -1); };
-        grid.appendChild(addCard);
-    }
 
